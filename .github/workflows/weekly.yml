@@ -1,0 +1,59 @@
+name: Uroloji Radar - Web Sitesi
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bagimliliklar
+        run: pip install -r requirements.txt
+
+      - name: Makaleleri cek ve site verisini uret
+        env:
+          DELIVERY: "pages"
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          LOOKBACK_DAYS: "7"
+          MAX_PER_SUBSPECIALTY: "3"
+          ABSTRACT_MAXLEN: "0"
+        run: python src/main.py
+
+      - name: Pages yapilandir
+        uses: actions/configure-pages@v5
+
+      - name: Site klasorunu yukle
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pages'e yayinla
+        id: deployment
+        uses: actions/deploy-pages@v4
