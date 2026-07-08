@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Üroloji Radar</title>
+<style>
+:root{
+  --ink:#10151c; --ink2:#161d26; --ink3:#1d2732; --line:#2a333f;
+  --parch:#e9e5db; --parchDim:#b7b1a4; --slate:#8b94a1;
+  --brass:#c2a15a; --brassDim:#8f7a45; --q1:#82b090; --q2:#cf9b6a;
+  --serif:'Iowan Old Style','Palatino Linotype','Palatino','Georgia',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'SF Mono','Menlo','Consolas',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--parch);font-family:var(--sans);line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+h1.title{font-family:var(--serif);font-size:38px;line-height:1.02;font-weight:600;margin:0}
+.rule{height:1px;background:linear-gradient(90deg,var(--brass),transparent);margin:16px 0 12px}
+.issue{font-family:var(--mono);font-size:12px;color:var(--slate);display:flex;flex-wrap:wrap;gap:6px 14px}
+.issue b{color:var(--parchDim);font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--ink2);
+  border:1px solid var(--line);border-radius:7px;padding:0 11px}
+.search input{flex:1;background:transparent;border:0;outline:0;color:var(--parch);font-size:14px;padding:9px 0}
+.search input::placeholder{color:var(--slate)}
+.status{font-family:var(--mono);font-size:11.5px;color:var(--slate);margin-top:10px;min-height:16px}
+.section{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+.sec-name{font-family:var(--serif);font-size:20px;color:var(--parch);font-weight:600}
+.sec-count{font-family:var(--mono);font-size:11px;color:var(--brass)}
+.sec-rule{height:1px;background:var(--line);margin:10px 0 18px}
+.card{background:var(--ink2);border:1px solid var(--line);border-left:2px solid var(--brassDim);
+  border-radius:8px;padding:16px 18px;margin-bottom:14px;transition:.18s}
+.card:hover{border-left-color:var(--brass);background:var(--ink3)}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--slate);display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px}
+.qtag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:2px 6px;border-radius:4px;border:1px solid}
+.qtag.q1{color:var(--q1);border-color:var(--q1)}
+.qtag.q2{color:var(--q2);border-color:var(--q2)}
+.jname{color:var(--parchDim);font-weight:600}
+.ctitle{font-family:var(--serif);font-size:17.5px;line-height:1.32;color:var(--parch);font-weight:600;margin:0 0 8px}
+.authors{font-size:13px;color:var(--parchDim);margin-bottom:3px}
+.centers{font-family:var(--mono);font-size:11.5px;color:var(--slate);margin-bottom:2px}
+.abs{font-size:13.5px;color:var(--parchDim);line-height:1.55;margin-top:10px;overflow:hidden}
+.abs.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.abs-toggle{font-family:var(--mono);font-size:11px;color:var(--brass);background:0;border:0;cursor:pointer;padding:6px 0 0}
+.links{margin-top:11px;display:flex;gap:16px;font-family:var(--mono);font-size:12px;flex-wrap:wrap}
+.links a{color:var(--brass);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.mut{color:var(--slate)}
+.state{text-align:center;padding:56px 20px;color:var(--slate);font-family:var(--mono);font-size:13px}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);
+  font-size:11px;color:var(--slate);line-height:1.7}
+@media (prefers-reduced-motion:no-preference){.section{animation:fade .5s ease}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Haftalık Üroloji İndeksi · Q1–Q2</div>
+  <h1 class="title">Üroloji Radar</h1>
+  <div class="rule"></div>
+  <div class="issue" id="issue"></div>
+
+  <div class="ctl">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b94a1" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" placeholder="başlık, dergi, yazar ara…" />
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div id="body"></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const esc = (s) => (s || "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA = null;
+
+function authorLine(a){
+  if(!a.authors || !a.authors.length) return "Yazar bilgisi yok";
+  const s = a.authors.slice(0,4).join(", ");
+  return a.authors.length>4 ? s+" ve "+(a.authors.length-4)+" diğer" : s;
+}
+function centerLine(a){
+  if(!a.centers || !a.centers.length) return "";
+  const s = a.centers.slice(0,3).join("; ");
+  return a.centers.length>3 ? s+" (+"+(a.centers.length-3)+")" : s;
+}
+function cardHTML(a){
+  const q = a.quartile==="Q1" ? "q1":"q2";
+  const cl = centerLine(a);
+  const doi = a.doi
+    ? `<a href="https://doi.org/${esc(a.doi)}" target="_blank" rel="noreferrer">doi:${esc(a.doi)} ↗</a>`
+    : `<span class="mut">DOI yok</span>`;
+  const pubmed = a.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(a.pmid)}/" target="_blank" rel="noreferrer">PubMed ↗</a>` : "";
+  const abs = a.abstract
+    ? `<div class="abs clamp">${esc(a.abstract)}</div><button class="abs-toggle" onclick="this.previousElementSibling.classList.toggle('clamp');this.textContent=this.previousElementSibling.classList.contains('clamp')?'özeti aç':'özeti daralt'">özeti aç</button>`
+    : `<div class="abs" style="font-style:italic;opacity:.7">Özet bulunamadı.</div>`;
+  return `<div class="card">
+    <div class="meta"><span class="qtag ${q}">${esc(a.quartile)}</span>
+      <span class="jname">${esc(a.journal)}</span>
+      ${a.note?`<span>· ${esc(a.note)}</span>`:""}
+      ${a.pubdate?`<span>· ${esc(a.pubdate)}</span>`:""}</div>
+    <h4 class="ctitle">${esc(a.title)}</h4>
+    <div class="authors">${esc(authorLine(a))}</div>
+    ${cl?`<div class="centers">${esc(cl)}</div>`:""}
+    ${abs}
+    <div class="links">${doi}${pubmed}</div>
+  </div>`;
+}
+
+function render(filter){
+  const body = document.getElementById("body");
+  const f = (filter||"").trim().toLowerCase();
+  let groups = DATA.groups;
+  if(f){
+    groups = groups.map(g => ({label:g.label, articles:g.articles.filter(a=>{
+      const t = (a.title+" "+a.abstract+" "+a.journal+" "+(a.authors||[]).join(" ")).toLowerCase();
+      return t.includes(f);
+    })})).filter(g=>g.articles.length);
+  }
+  if(!groups.length){
+    body.innerHTML = `<div class="state">${f?"Aramayla eşleşen makale yok.":"Bu dönemde kriterlere uyan yeni makale bulunamadı."}</div>`;
+    return;
+  }
+  body.innerHTML = groups.map(g => `
+    <div class="section">
+      <div class="sec-head"><span class="sec-name">${esc(g.label)}</span><span class="sec-count">${g.articles.length}</span></div>
+      <div class="sec-rule"></div>
+      ${g.articles.map(cardHTML).join("")}
+    </div>`).join("");
+}
+
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+  catch(e){ return iso||"—"; }
+}
+
+async function init(){
+  try{
+    const r = await fetch("./data.json?_=" + Date.now());
+    if(!r.ok) throw new Error("data.json HTTP "+r.status);
+    DATA = await r.json();
+  }catch(e){
+    document.getElementById("body").innerHTML =
+      `<div class="state">Veri henüz yayınlanmadı. GitHub'da Actions sekmesinden "Run workflow" ile ilk çalıştırmayı başlat; birkaç dakikada burası dolacak.</div>`;
+    document.getElementById("status").textContent = "veri bekleniyor…";
+    return;
+  }
+  document.getElementById("issue").innerHTML =
+    `<span><b>${DATA.total}</b> makale</span>
+     <span><b>${DATA.journals_scanned}</b> dergi</span>
+     <span>son <b>${DATA.lookback_days}</b> gün</span>
+     <span>güncelleme <b>${fmtDate(DATA.generated)}</b></span>`;
+  document.getElementById("status").textContent =
+    "Kaynak: PubMed · her Pazartesi otomatik güncellenir";
+  document.getElementById("foot").innerHTML =
+    `Onaylı Q1–Q2 üroloji dergilerinden derlenir; alt dala göre gruplanır, quartil/yayın türü/güncelliğe göre öz seçki yapılır.<br>`+
+    `Quartil kaynağı: ${esc(DATA.quartile_source)} — yıllık güncellenir, canlı değildir.`;
+  render("");
+  document.getElementById("q").addEventListener("input", e => render(e.target.value));
+}
+init();
+</script>
+</body>
+</html>

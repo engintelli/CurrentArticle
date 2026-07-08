@@ -1,0 +1,107 @@
+{
+ "generated": "2026-07-07T19:29:31.330859+00:00",
+ "lookback_days": 7,
+ "journals_scanned": 26,
+ "max_per": 3,
+ "quartile_source": "JCR 2024 (Urology & Nephrology) — Clarivate JCR ile doğrulanmalı",
+ "total": 4,
+ "groups": [
+  {
+   "label": "Prostat Kanseri",
+   "articles": [
+    {
+     "title": "Active surveillance vs radical treatment in intermediate-risk prostate cancer: 10-year RCT",
+     "journal": "European Urology",
+     "quartile": "Q1",
+     "note": "",
+     "pubdate": "2026 Jul 4",
+     "authors": [
+      "Van der Berg J",
+      "Rossi M",
+      "Kaya E",
+      "Tanaka H",
+      "Polat A"
+     ],
+     "centers": [
+      "Department of Urology, Erasmus MC, Rotterdam",
+      "Kocaeli University School of Medicine, Turkey"
+     ],
+     "abstract": "DESIGN: Multicenter randomized controlled trial, 1643 men, ISUP grade group 2. RESULTS: Prostate cancer-specific mortality similar between arms. CONCLUSIONS: Active surveillance safe for selected intermediate-risk patients.",
+     "doi": "10.1016/j.eururo.2026.06.014",
+     "pmid": "40000000"
+    }
+   ]
+  },
+  {
+   "label": "Endoüroloji & Taş Hastalığı",
+   "articles": [
+    {
+     "title": "Thulium fiber laser vs holmium:YAG for RIRS: multicenter RCT on stone-free rates",
+     "journal": "Journal of Endourology",
+     "quartile": "Q2",
+     "note": "",
+     "pubdate": "2026 Jul 3",
+     "authors": [
+      "Ito S",
+      "Muller F",
+      "Demir A"
+     ],
+     "centers": [
+      "Department of Urology, University of Vienna"
+     ],
+     "abstract": "METHODS: RCT, 412 patients with renal calculi. RESULTS: Stone-free rate 88% vs 79%, p=0.03. CONCLUSIONS: TFL improved ureteroscopy outcomes for nephrolithiasis.",
+     "doi": "10.1089/end.2026.0221",
+     "pmid": "40000000"
+    }
+   ]
+  },
+  {
+   "label": "Androloji & Cinsel Sağlık",
+   "articles": [
+    {
+     "title": "Microsurgical vs conventional varicocelectomy on sperm parameters: a randomized trial",
+     "journal": "Andrology",
+     "quartile": "Q1",
+     "note": "Androloji Q1",
+     "pubdate": "2026 Jul 2",
+     "authors": [
+      "Rossi A",
+      "Kim D"
+     ],
+     "centers": [
+      "Andrology Center, University of Florence"
+     ],
+     "abstract": "OBJECTIVE: Compare techniques in male infertility. RESULTS: Microsurgical approach improved motile sperm count and reduced recurrence. CONCLUSIONS: Microsurgery superior for semen outcomes.",
+     "doi": "10.1111/andr.13600",
+     "pmid": "40000000"
+    }
+   ]
+  },
+  {
+   "label": "Robotik, Teknoloji & Yapay Zekâ",
+   "articles": [
+    {
+     "title": "LLM for automated triage of urology referrals: prospective validation",
+     "journal": "BJU International",
+     "quartile": "Q1",
+     "note": "",
+     "pubdate": "2026 Jul 4",
+     "authors": [
+      "Patel S",
+      "Nguyen T",
+      "Costa R",
+      "Ahmed H",
+      "Wang L",
+      "Silva P"
+     ],
+     "centers": [
+      "Institute of Urology, UCL, London"
+     ],
+     "abstract": "We validated a large language model (artificial intelligence, deep learning) for triaging referrals against consultant urologists. Agreement 0.89.",
+     "doi": "10.1111/bju.16500",
+     "pmid": "40000000"
+    }
+   ]
+  }
+ ]
+}
